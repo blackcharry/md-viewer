@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDViewer - Markdown 预览器</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/editor.css" />
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- 侧边栏：目录导航 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>目录</h3>
+        <button id="btn-toggle-sidebar" class="btn-close" title="关闭侧边栏">×</button>
+      </div>
+      <nav class="toc" id="toc">
+        <p class="toc-empty">暂无目录</p>
+      </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 顶部工具栏 -->
+      <header class="toolbar">
+        <div class="toolbar-left">
+          <button id="btn-new" class="btn" title="新建文件 (Ctrl+N)">📄 新建</button>
+          <button id="btn-open" class="btn" title="打开文件 (Ctrl+O)">📂 打开</button>
+          <button id="btn-save" class="btn" title="保存 (Ctrl+S)">💾 保存</button>
+        </div>
+        <div class="toolbar-center" id="file-name">未命名.md</div>
+        <div class="toolbar-right">
+          <button id="btn-theme" class="btn btn-icon" title="切换主题" data-theme="light">🌙</button>
+          <button id="btn-toggle-sidebar-tb" class="btn btn-icon" title="切换侧边栏 (Ctrl+B)">☰</button>
+        </div>
+      </header>
+
+      <!-- 编辑区和预览区 -->
+      <div class="editor-preview-container">
+        <!-- 编辑区 -->
+        <div class="editor-pane" id="editor-pane">
+          <div class="pane-header">
+            <span>编辑</span>
+          </div>
+          <div class="editor-container" id="editor-container">
+            <!-- CodeMirror 编辑器将挂载到这里 -->
+          </div>
+        </div>
+
+        <!-- 分隔线 -->
+        <div class="resizer" id="resizer"></div>
+
+        <!-- 预览区 -->
+        <div class="preview-pane" id="preview-pane">
+          <div class="pane-header">
+            <span>预览</span>
+          </div>
+          <div class="preview-container" id="preview">
+            <div class="welcome">
+              <div class="welcome-content">
+                <h1>MDViewer</h1>
+                <p>Markdown 预览与编辑器</p>
+                <div class="welcome-actions">
+                  <button id="btn-open-welcome" class="btn btn-primary">📂 打开 Markdown 文件</button>
+                </div>
+                <div class="welcome-hint">
+                  <p>或直接开始编辑，下方将实时预览</p>
+                  <p class="shortcut-hint">快捷键: Ctrl+N 新建 | Ctrl+O 打开 | Ctrl+S 保存</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
